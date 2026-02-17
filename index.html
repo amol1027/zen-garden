@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Garden Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "gsap": "https://unpkg.com/gsap@3.12.5/index.js",
+                "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="header-controls">
+        <div id="instructions" class="glass-panel">
+            <h3>Zen Garden</h3>
+            <p>Create your peaceful space.</p>
+            <div style="margin-top: 10px;">
+                <p><kbd>Left Click</kbd> Place / Select</p>
+                <p><kbd>Drag</kbd> Move Selected</p>
+                <p><kbd>R</kbd> Rotate</p>
+                <p><kbd>Del</kbd> Remove</p>
+            </div>
+        </div>
+
+        <button id="env-toggle" class="glass-panel" title="Toggle Day/Night" aria-label="Toggle Day Night Mode">
+            <span class="icon">☀️</span>
+        </button>
+    </div>
+
+    <div id="ui-container" class="glass-panel">
+        <button class="tool-btn active" data-type="rock">
+            <span class="icon">🪨</span>
+            <span class="label">Rock</span>
+        </button>
+        <button class="tool-btn" data-type="tree">
+            <span class="icon">🌲</span>
+            <span class="label">Tree</span>
+        </button>
+        <button class="tool-btn" data-type="lantern">
+            <span class="icon">🏮</span>
+            <span class="label">Lantern</span>
+        </button>
+        <button class="tool-btn" data-type="torii">
+            <span class="icon">⛩️</span>
+            <span class="label">Torii</span>
+        </button>
+        <button class="tool-btn" data-type="bamboo">
+            <span class="icon">🎍</span>
+            <span class="label">Bamboo</span>
+        </button>
+        <button class="tool-btn" data-type="pond">
+            <span class="icon">💧</span>
+            <span class="label">Pond</span>
+        </button>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>

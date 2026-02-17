@@ -1,0 +1,216 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --backdrop-blur: 12px;
+    --text-primary: #1e1e24;
+    --text-secondary: #555;
+    --accent-color: #4a90e2; /* Calm Blue */
+    --accent-hover: #357abd;
+    --danger-color: #ff6b6b;
+    --bg-overlay: rgba(255, 255, 255, 0.6);
+    --transition-speed: 0.3s;
+    --font-main: 'Outfit', sans-serif;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    user-select: none; /* Prevent text selection during interaction */
+}
+
+#canvas-container {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* Glassmorphism Common Class */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+}
+
+/* Header / Controls Area */
+#header-controls {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none; /* Let clicks pass through empty space */
+    z-index: 10;
+}
+
+#instructions {
+    pointer-events: auto;
+    padding: 20px;
+    max-width: 250px;
+    background: rgba(255, 255, 255, 0.7); /* Slightly more opaque for readability */
+    transition: opacity 0.3s ease;
+}
+
+#instructions h3 {
+    margin: 0 0 10px 0;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+#instructions p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+kbd {
+    background: rgba(0,0,0,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* Environment Toggle */
+#env-toggle {
+    pointer-events: auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+#env-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+#env-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Bottom Toolbar */
+#ui-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    z-index: 10;
+    transition: bottom 0.3s ease;
+}
+
+.tool-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 70px;
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+}
+
+.tool-btn .icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.tool-btn.active {
+    background: var(--text-primary);
+    color: #fff;
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.tool-btn.active .icon {
+    transform: scale(1.1);
+}
+
+/* Dark Mode Adjustments (applied by JS to body class, or manually handled here if we want pure CSS) */
+/* Since we have a JS toggle that changes 3D scene, we might want UI to adapt too. */
+body.night-mode {
+    --text-primary: #f0f0f0;
+    --text-secondary: #aaa;
+    --rub-overlay: rgba(0, 0, 0, 0.6);
+    --glass-bg: rgba(0, 0, 0, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body.night-mode #instructions {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+body.night-mode .tool-btn {
+    background: rgba(0, 0, 0, 0.5);
+    color: #ccc;
+}
+
+body.night-mode .tool-btn:hover {
+    background: rgba(50, 50, 50, 0.8);
+    color: #fff;
+}
+
+body.night-mode .tool-btn.active {
+    background: #fff;
+    color: #000;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Loading Overlay (Optional but nice) */
+#loading {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #fff;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.5s;
+}
